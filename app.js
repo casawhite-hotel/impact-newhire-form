@@ -173,7 +173,6 @@ var SUMMARY = [
   { id: 'contact', fields: ['mobile', 'email', 'address'] },
   { id: 'job', fields: ['position', 'startDate'] },
   { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastEmployer', 'bankName', 'accountIban'] },
-  { id: 'documents', docs: true },
   { id: 'cv', cv: true }
 ];
 
