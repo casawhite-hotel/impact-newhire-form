@@ -174,8 +174,7 @@ var SUMMARY = [
   { id: 'job', fields: ['position', 'startDate'] },
   { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastEmployer', 'bankName', 'accountIban'] },
   { id: 'documents', docs: true },
-  { id: 'cv', cv: true },
-  { id: 'declaration', fields: ['signName', 'signDate'] }
+  { id: 'cv', cv: true }
 ];
 
 function labelFor(id) {
@@ -253,9 +252,6 @@ function buildMessage() {
 
   L.push('');
   L.push('────────────────────────────');
-  L.push(lang === 'ar'
-    ? 'التوقيع: ' + (sigHasInk ? 'موقّع على الشاشة' : 'غير موقّع')
-    : 'Signature: ' + (sigHasInk ? 'signed on screen' : 'not signed'));
   if (cvFile) L.push(lang === 'ar' ? 'ملاحظة: أرفق ملف السيرة الذاتية بنفسك مع هذه الرسالة.' : 'Note: attach the CV file yourself with this message.');
   L.push(lang === 'ar'
     ? 'أُرسل من نموذج بيانات الموظف الجديد على الموقع.'
