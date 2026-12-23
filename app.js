@@ -14,19 +14,55 @@ var CONFIG = {
   formRef: 'HR-NH-01 v1.0'
 };
 
-/* Position titles exactly as they appear in the HR manpower sheet. */
-var POSITIONS = [
-  'Area Dir. Of HR', 'Asst Chief Steward', 'Asst. Income Auditor', 'Asst. IT Manager',
-  'Bartender', 'Bellman', 'Chef De Partie', '1st Chef De Partie', 'Chief Engineer',
-  'Chief Steward', 'Cluster Chief Steward', 'Commis I', 'Commis II', 'Commis III',
-  '1st Commis', 'Demi Chef', 'Demi Chef Pastry', 'Director of Finance', 'Electrician',
-  'Engineering Coordinator', 'Equipment Technician', 'Exe. Housekeeping', 'F&B Manager',
-  'Front Office Manager', 'Front S.V', 'Gardener', 'Gen. Chef', 'General Cashier',
-  'Hostess', 'Hotel Manager', 'House Man', 'Housekeeping Supervisor', 'Junior Sous Chef',
-  'Laundry Manager', 'Laundry S.V', 'Night Auditor', 'Plumber', 'Public Area Cleaner',
-  'Receptionist', 'Recreation Manager', 'Reservation Supervisor', 'Security Officer',
-  'Security Senior S.V', 'Sous Chef', 'Staff Housing Shift Leader', 'Steward',
-  'Stewarding S.V', 'Store Keeper', 'Waiter'
+/* Positions applied for, grouped by department. Titles keep the HR manpower
+   sheet's own wording; departments follow the hotel's structure. */
+var GROUPS = [
+  { ar: 'إدارة الفندق', en: 'Hotel Management', items: [
+    'General Manager', 'Assistant General Manager', 'Front Office Manager',
+    'Executive Housekeeper', 'F&B Manager', 'Revenue Manager',
+    'Sales & Marketing Manager', 'HR Manager', 'Chief Engineer',
+    'Hotel Manager', 'Director of Finance'
+  ] },
+  { ar: 'الاستقبال', en: 'Front Office', items: [
+    'Front Desk Agent', 'Receptionist', 'Guest Relations Officer',
+    'Reservations Agent', 'Night Auditor', 'Concierge', 'Bellman',
+    'Telephone Operator', 'Front Office Supervisor', 'Front S.V',
+    'Reservation Supervisor'
+  ] },
+  { ar: 'الأغذية والمشروبات', en: 'Food and Beverage', items: [
+    'Restaurant Manager', 'Restaurant Supervisor', 'Waiter', 'Host/Hostess',
+    'Bartender', 'Barista', 'Room Service Order Taker', 'Banquet Server',
+    'Chef de Partie', 'Commis I', 'Commis II', 'Commis III', 'Steward',
+    'Kitchen Steward', 'Asst Chief Steward', 'Chief Steward',
+    'Cluster Chief Steward', 'Stewarding S.V'
+  ] },
+  { ar: 'الإشراف الداخلي', en: 'Housekeeping', items: [
+    'Housekeeping Supervisor', 'Room Attendant', 'Laundry Attendant',
+    'Public Area Attendant', 'Linen Keeper', 'Laundry Manager', 'Laundry S.V',
+    'House Man'
+  ] },
+  { ar: 'المطبخ', en: 'Kitchen', items: [
+    'Executive Chef', 'Sous Chef', 'Chef de Partie', 'Demi Chef', 'Commis',
+    '1st Chef De Partie', 'Junior Sous Chef', '1st Commis', 'Demi Chef Pastry'
+  ] },
+  { ar: 'الهندسة والصيانة', en: 'Engineering and Maintenance', items: [
+    'Chief Engineer', 'Shift Technician', 'Electrician', 'Plumber',
+    'AC Technician', 'Painter', 'Carpenter', 'Engineering Coordinator',
+    'Equipment Technician', 'Gardener'
+  ] },
+  { ar: 'الأمن', en: 'Security', items: [
+    'Security Manager', 'Security Supervisor', 'Security Guard',
+    'CCTV Operator', 'Security Senior S.V'
+  ] },
+  { ar: 'الإدارة والموارد البشرية', en: 'Admin and HR', items: [
+    'HR Coordinator', 'HR Officer', 'Admin Assistant', 'Accountant', 'Cashier',
+    'Storekeeper', 'Purchasing Officer', 'Area Dir. Of HR',
+    'Asst. Income Auditor', 'Asst. IT Manager', 'Staff Housing Shift Leader'
+  ] },
+  { ar: 'السبا والترفيه', en: 'Spa and Recreation', items: [
+    'Spa Therapist', 'Recreation Attendant', 'Lifeguard', 'Gym Instructor',
+    'Recreation Manager'
+  ] }
 ];
 
 /* ------------------------------------------------------------------
@@ -77,6 +113,11 @@ function applyLang(next, keepValues) {
     if (v !== null) o.textContent = v;
   });
 
+  $$('optgroup[data-ar]').forEach(function (g) {
+    var v = g.getAttribute('data-' + lang);
+    if (v) g.label = v;
+  });
+
   $$('[data-ph-ar]').forEach(function (el) {
     el.setAttribute('placeholder', el.getAttribute('data-ph-' + lang) || '');
   });
@@ -101,11 +142,18 @@ function applyLang(next, keepValues) {
 function fillPositions() {
   var sel = $('#position');
   if (!sel) return;
-  POSITIONS.forEach(function (name) {
-    var o = document.createElement('option');
-    o.value = name;
-    o.textContent = name;
-    sel.appendChild(o);
+  GROUPS.forEach(function (group) {
+    var g = document.createElement('optgroup');
+    g.setAttribute('data-ar', group.ar);
+    g.setAttribute('data-en', group.en);
+    g.label = group.en;
+    group.items.forEach(function (name) {
+      var o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
   });
 }
 
