@@ -44,7 +44,7 @@ var TEXT = {
   phone: { ar: 'أدخل رقم هاتف صحيحًا', en: 'Enter a valid phone number' },
   select: { ar: 'اختر من القائمة', en: 'Choose from the list' },
   declaration: { ar: 'يجب الموافقة على الإقرار قبل الإرسال', en: 'Accept the declaration before submitting' },
-  noDestination: { ar: 'وجهة الإرسال لم تُضبط بعد — الرسالة لن تصل إلى أحد. عدّل CONFIG في assets/js/app.js.', en: 'The destination is not set yet — the message will not reach anyone. Edit CONFIG in assets/js/app.js.' },
+  noDestination: { ar: 'وجهة الإرسال لم تُضبط بعد — الرسالة لن تصل إلى أحد. عدّل CONFIG في app.js.', en: 'The destination is not set yet — the message will not reach anyone. Edit CONFIG in app.js.' },
   opened: { ar: 'تم تجهيز الرسالة. أكمل الإرسال من التطبيق الذي فُتح.', en: 'The message is ready. Finish sending from the app that opened.' },
   copied: { ar: 'تم نسخ نص النموذج.', en: 'The form text was copied.' },
   copyFail: { ar: 'تعذّر النسخ تلقائيًا — حدّد النص وانسخه يدويًا.', en: 'Copy failed — select the text and copy it manually.' },
