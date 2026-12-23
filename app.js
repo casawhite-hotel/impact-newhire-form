@@ -220,7 +220,7 @@ var SUMMARY = [
   { id: 'personal', fields: ['nameEn', 'nationalId', 'dob', 'nationality', 'gender', 'marital', 'military'] },
   { id: 'contact', fields: ['mobile', 'email', 'address'] },
   { id: 'job', fields: ['position', 'notice'] },
-  { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastEmployer'] },
+  { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastJobTitle', 'lastCompany'] },
   { id: 'cv', cv: true }
 ];
 
