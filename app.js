@@ -219,7 +219,7 @@ function validateForm() {
 var SUMMARY = [
   { id: 'personal', fields: ['nameEn', 'nationalId', 'dob', 'nationality', 'gender', 'marital', 'military'] },
   { id: 'contact', fields: ['mobile', 'email', 'address'] },
-  { id: 'job', fields: ['position', 'startDate'] },
+  { id: 'job', fields: ['position'] },
   { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastEmployer', 'bankName', 'accountIban'] },
   { id: 'cv', cv: true }
 ];
