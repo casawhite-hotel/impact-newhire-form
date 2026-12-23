@@ -169,7 +169,7 @@ function validateForm() {
    6. What goes into the submitted message
    ------------------------------------------------------------------ */
 var SUMMARY = [
-  { id: 'personal', fields: ['nameAr', 'nameEn', 'nationalId', 'dob', 'nationality', 'gender', 'marital'] },
+  { id: 'personal', fields: ['nameEn', 'nationalId', 'dob', 'nationality', 'gender', 'marital'] },
   { id: 'contact', fields: ['mobile', 'email', 'address', 'emName', 'emPhone'] },
   { id: 'job', fields: ['position', 'startDate'] },
   { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastEmployer', 'bankName', 'accountIban'] },
@@ -211,7 +211,7 @@ function sectionTitle(id) {
 
 function buildMessage() {
   var L = [];
-  var name = valueOf('nameAr') || valueOf('nameEn');
+  var name = valueOf('nameEn');
   L.push(CONFIG.orgName + ' — ' + (lang === 'ar' ? 'نموذج بيانات الموظف الجديد' : 'New Hire Data Form'));
   L.push(CONFIG.formRef + (name ? ' · ' + name : ''));
   L.push('────────────────────────────');
@@ -298,7 +298,7 @@ function buildPreview() {
 function openMail() {
   var text = $('#previewText').textContent;
   var subject = CONFIG.orgName + ' — ' + (lang === 'ar' ? 'نموذج بيانات موظف جديد' : 'New Hire Data Form')
-    + ' — ' + (valueOf('nameAr') || valueOf('nameEn') || '');
+    + ' — ' + (valueOf('nameEn') || '');
   var href = 'mailto:' + encodeURIComponent(CONFIG.hrEmail)
     + '?subject=' + encodeURIComponent(subject)
     + '&body=' + encodeURIComponent(text);
