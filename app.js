@@ -169,7 +169,7 @@ function validateForm() {
    6. What goes into the submitted message
    ------------------------------------------------------------------ */
 var SUMMARY = [
-  { id: 'personal', fields: ['nameEn', 'nationalId', 'dob', 'nationality', 'gender', 'marital'] },
+  { id: 'personal', fields: ['nameEn', 'nationalId', 'dob', 'nationality', 'gender', 'marital', 'military'] },
   { id: 'contact', fields: ['mobile', 'email', 'address'] },
   { id: 'job', fields: ['position', 'startDate'] },
   { id: 'edu', fields: ['qualification', 'yearsExperience', 'lastEmployer', 'bankName', 'accountIban'] },
